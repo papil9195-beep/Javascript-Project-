@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Decision Simulator - Decision Stimulator</title>
+    <link rel="icon" type="image/png" href="./assets/icons/decision-logo.png" />
+    <link rel="stylesheet" href="./assets/styles/theme.css" />
+    <link rel="stylesheet" href="./assets/styles/base.css" />
+    <link rel="stylesheet" href="./assets/styles/components.css" />
+  </head>
+  <body data-page="assistant" data-root=".">
+    <div class="drawer-backdrop" id="drawer-backdrop" data-drawer-close hidden></div>
+
+    <aside class="drawer" id="app-drawer" aria-hidden="true">
+      <div class="drawer__header">
+        <a class="brand brand--drawer" href="./index.html">
+          <span class="brand__mark"><img class="brand__logo" src="./assets/icons/decision-logo.png" alt="Decision Stimulator logo" /></span>
+          <span>
+            <strong>Decision Stimulator</strong>
+            <small>Conversational decision assistant</small>
+          </span>
+        </a>
+        <button class="icon-button drawer__close" type="button" data-drawer-close aria-label="Close menu">x</button>
+      </div>
+
+      <nav class="drawer-nav">
+        <a href="./index.html" data-nav="assistant">AI Assistant</a>
+        <a href="./pages/scoring.html" data-nav="scoring">Scoring</a>
+        <a href="./pages/results.html" data-nav="results">Results</a>
+        <a href="./pages/history.html" data-nav="history">History</a>
+      </nav>
+
+      <div class="drawer-actions">
+        <button class="button button--secondary button--full" id="sample-prompt-btn-drawer" type="button">Sample prompt</button>
+        <button class="button button--ghost button--full" id="reset-btn-drawer" type="button">Reset draft</button>
+      </div>
+    </aside>
+
+    <div class="app-shell app-shell--assistant">
+      <header class="topbar topbar--assistant">
+        <div class="topbar__left">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="app-drawer">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <a class="brand brand--compact" href="./index.html">
+            <span class="brand__mark"><img class="brand__logo" src="./assets/icons/decision-logo.png" alt="Decision Stimulator logo" /></span>
+            <span>
+              <strong>Decision Stimulator</strong>
+              <small>AI-powered decision support</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="page-actions page-actions--assistant">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme" aria-pressed="false">
+            <span class="theme-toggle__dot"></span>
+            <span class="theme-toggle__label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="assistant-shell">
+        <section class="assistant-stage is-home" id="assistant-stage">
+          <div class="assistant-topline">
+            <p class="assistant-product">Decision Stimulator</p>
+          </div>
+
+          <div class="assistant-hero" id="assistant-hero">
+            <h1>What decision should we think through today?</h1>
+            <p>
+              Explain the situation in plain words. If your explanation is enough, the assistant will recommend the best option.
+              If it is still unclear, it will ask focused follow-up questions first.
+            </p>
+          </div>
+
+          <div class="conversation-thread conversation-thread--screen" id="conversation-thread"></div>
+
+          <form class="composer composer--assistant" id="prompt-form">
+            <label class="sr-only" for="decision-prompt">Decision prompt</label>
+            <textarea
+              id="decision-prompt"
+              rows="4"
+              placeholder="Describe the decision, the options you are considering, what matters most, and what you want to avoid."
+            ></textarea>
+
+            <div class="composer__footer composer__footer--assistant">
+              <p class="composer__note">Press Ctrl/Cmd + Enter to analyze quickly.</p>
+              <button class="button button--primary" id="analyze-btn" type="submit">Analyze decision</button>
+            </div>
+          </form>
+
+          <div class="assistant-footer">
+            <p class="helper-copy assistant-footer__copy" id="assistant-state-copy">
+              Tell the assistant what is on your mind, and it will either ask for missing details or recommend the best option.
+            </p>
+            <a class="button button--primary is-disabled" id="continue-link" href="./pages/scoring.html" aria-disabled="true">Continue to scoring</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script defer src="./js/utils.js"></script>
+    <script defer src="./js/storage.js"></script>
+    <script defer src="./js/api.js"></script>
+    <script defer src="./js/ui.js"></script>
+    <script defer src="./js/main.js"></script>
+  </body>
+</html>
+

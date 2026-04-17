@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Decision Simulator - Results</title>
+    <link rel="icon" type="image/png" href="../assets/icons/decision-logo.png" />
+    <link rel="stylesheet" href="../assets/styles/theme.css" />
+    <link rel="stylesheet" href="../assets/styles/base.css" />
+    <link rel="stylesheet" href="../assets/styles/components.css" />
+  </head>
+  <body data-page="results" data-root="..">
+    <div class="drawer-backdrop" id="drawer-backdrop" data-drawer-close hidden></div>
+
+    <aside class="drawer" id="app-drawer" aria-hidden="true">
+      <div class="drawer__header">
+        <a class="brand brand--drawer" href="../index.html">
+          <span class="brand__mark"><img class="brand__logo" src="../assets/icons/decision-logo.png" alt="Decision Stimulator logo" /></span>
+          <span>
+            <strong>Decision Stimulator</strong>
+            <small>Conversational decision assistant</small>
+          </span>
+        </a>
+        <button class="icon-button drawer__close" type="button" data-drawer-close aria-label="Close menu">x</button>
+      </div>
+
+      <nav class="drawer-nav">
+        <a href="../index.html" data-nav="assistant">AI Assistant</a>
+        <a href="./scoring.html" data-nav="scoring">Scoring</a>
+        <a href="./results.html" data-nav="results">Results</a>
+        <a href="./history.html" data-nav="history">History</a>
+      </nav>
+
+      <div class="drawer-actions">
+        <button class="button button--ghost button--full" id="reset-btn-drawer" type="button">Reset draft</button>
+      </div>
+    </aside>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="app-drawer">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <a class="brand brand--compact" href="../index.html">
+            <span class="brand__mark"><img class="brand__logo" src="../assets/icons/decision-logo.png" alt="Decision Stimulator logo" /></span>
+            <span>
+              <strong>Decision Stimulator</strong>
+              <small>Review the recommendation</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="page-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme" aria-pressed="false">
+            <span class="theme-toggle__dot"></span>
+            <span class="theme-toggle__label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-shell">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Step 3</p>
+            <h1>Recommendation</h1>
+            <p class="page-copy">Review the winning option, the full ranking, and the insight cards before you decide what to do next.</p>
+          </div>
+        </header>
+
+        <section class="summary-strip" id="draft-summary"></section>
+
+        <div id="results-empty" class="panel empty-state-panel" hidden>
+          <div class="empty-state">
+            <h3>No recommendation yet</h3>
+            <p>Go to the scoring page, fill in the matrix, and calculate the recommendation first.</p>
+            <a class="button button--primary" href="./scoring.html">Go to scoring</a>
+          </div>
+        </div>
+
+        <div id="results-content"></div>
+
+        <section class="panel panel--compact">
+          <div class="inline-actions inline-actions--between">
+            <a class="button button--ghost" href="./scoring.html">Back to scoring</a>
+            <div class="inline-actions inline-actions--stack-sm">
+              <a class="button button--secondary" href="./scoring.html">Adjust scores</a>
+              <a class="button button--primary" href="./history.html">Open history</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script defer src="../js/utils.js"></script>
+    <script defer src="../js/storage.js"></script>
+    <script defer src="../js/api.js"></script>
+    <script defer src="../js/ui.js"></script>
+    <script defer src="../js/main.js"></script>
+  </body>
+</html>
+
